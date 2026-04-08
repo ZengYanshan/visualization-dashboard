@@ -15,83 +15,79 @@
         <p id="data-meta" class="meta">Loading dataset...</p>
       </header>
 
-      <section class="top-grid">
-        <section class="controls panel">
-          <div class="control-row">
-            <label for="start-year">Start year</label>
-            <select id="start-year"></select>
-          </div>
-          <div class="control-row">
-            <label for="end-year">End year</label>
-            <select id="end-year"></select>
-          </div>
-          <div class="toggle-wrap">
-            <span>Sectors</span>
-            <div id="sector-toggles" class="toggles"></div>
-          </div>
-        </section>
-
-        <section class="kpi-grid">
-          <article class="panel kpi">
-            <h2>Latest Total GHG</h2>
-            <p id="kpi-latest-total" class="kpi-value">-</p>
-            <p id="kpi-latest-year" class="kpi-note">-</p>
-          </article>
-          <article class="panel kpi">
-            <h2>Change vs 1990</h2>
-            <p id="kpi-change-1990" class="kpi-value">-</p>
-            <p class="kpi-note">Total national emissions/removals</p>
-          </article>
-          <article class="panel kpi">
-            <h2>Year-over-Year</h2>
-            <p id="kpi-yoy" class="kpi-value">-</p>
-            <p id="kpi-yoy-note" class="kpi-note">-</p>
-          </article>
-          <article class="panel kpi">
-            <h2>Largest Sector Share</h2>
-            <p id="kpi-dominant-sector" class="kpi-value">-</p>
-            <p id="kpi-dominant-share" class="kpi-note">-</p>
-          </article>
-        </section>
+      <section class="controls panel">
+        <div class="control-row">
+          <label for="start-year">Start year</label>
+          <select id="start-year"></select>
+        </div>
+        <div class="control-row">
+          <label for="end-year">End year</label>
+          <select id="end-year"></select>
+        </div>
+        <div class="toggle-wrap">
+          <span>Sectors</span>
+          <div id="sector-toggles" class="toggles"></div>
+        </div>
       </section>
 
-      <section class="content-grid">
-        <section class="panel chart-panel total-panel">
-          <h2>Total GHG Trend</h2>
-          <svg id="total-chart" viewBox="0 0 960 300" role="img" aria-label="Total GHG trend chart"></svg>
-        </section>
+      <section class="kpi-grid">
+        <article class="panel kpi">
+          <h2>Latest Total GHG</h2>
+          <p id="kpi-latest-total" class="kpi-value">-</p>
+          <p id="kpi-latest-year" class="kpi-note">-</p>
+        </article>
+        <article class="panel kpi">
+          <h2>Change vs 1990</h2>
+          <p id="kpi-change-1990" class="kpi-value">-</p>
+          <p class="kpi-note">Total national emissions/removals</p>
+        </article>
+        <article class="panel kpi">
+          <h2>Year-over-Year</h2>
+          <p id="kpi-yoy" class="kpi-value">-</p>
+          <p id="kpi-yoy-note" class="kpi-note">-</p>
+        </article>
+        <article class="panel kpi">
+          <h2>Largest Sector Share</h2>
+          <p id="kpi-dominant-sector" class="kpi-value">-</p>
+          <p id="kpi-dominant-share" class="kpi-note">-</p>
+        </article>
+      </section>
 
-        <section class="panel chart-panel stacked-panel">
-          <h2>Sector Composition Over Time</h2>
-          <svg id="stacked-chart" viewBox="0 0 960 320" role="img" aria-label="Sector composition chart"></svg>
-        </section>
+      <section class="panel chart-panel">
+        <h2>Total GHG Trend</h2>
+        <svg id="total-chart" viewBox="0 0 960 300" role="img" aria-label="Total GHG trend chart"></svg>
+      </section>
 
-        <aside class="side-grid">
-          <section class="panel compact-panel">
-            <h2>Latest Year Sector Shares</h2>
-            <div id="share-bars" class="share-bars"></div>
-          </section>
+      <section class="panel chart-panel">
+        <h2>Sector Composition Over Time</h2>
+        <svg id="stacked-chart" viewBox="0 0 960 320" role="img" aria-label="Sector composition chart"></svg>
+      </section>
 
-          <section class="panel compact-panel table-panel">
-            <h2>Biggest Sector Changes</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Sector</th>
-                  <th>Delta</th>
-                  <th>Delta %</th>
-                </tr>
-              </thead>
-              <tbody id="movers-body"></tbody>
-            </table>
-          </section>
+      <section class="panel">
+        <h2>Latest Year Sector Shares</h2>
+        <div id="share-bars" class="share-bars"></div>
+      </section>
 
-          <section class="panel diagnostics compact-panel">
-            <h2>Diagnostics</h2>
-            <div id="notation-summary" class="notations"></div>
-            <ul id="warnings-list"></ul>
-          </section>
-        </aside>
+      <section class="panel">
+        <h2>Biggest Sector Changes (Selected Range)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Delta</th>
+              <th>Delta %</th>
+            </tr>
+          </thead>
+          <tbody id="movers-body"></tbody>
+        </table>
+      </section>
+
+      <section class="panel diagnostics">
+        <h2>Data Diagnostics</h2>
+        <div id="notation-summary" class="notations"></div>
+        <ul id="warnings-list"></ul>
       </section>
     </main>
 

@@ -290,6 +290,8 @@ function updateMoversTable(body, records, sectors) {
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>${row.sector}</td>
+      <td>${fmtValue(row.a)}</td>
+      <td>${fmtValue(row.b)}</td>
       <td>${fmtSigned(row.delta)}</td>
       <td>${fmtPct(row.deltaPct)}</td>
     `;
