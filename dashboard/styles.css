@@ -357,3 +357,60 @@ th {
     grid-template-columns: 1fr;
   }
 }
+
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .layout {
+    width: min(1880px, 98vw);
+    padding: 10px 12px;
+    gap: 8px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 1.95rem;
+  }
+
+  .top-grid {
+    grid-template-columns: minmax(360px, 1.05fr) 2.95fr;
+    gap: 8px;
+  }
+
+  .controls {
+    gap: 8px 12px;
+  }
+
+  .kpi-grid {
+    gap: 8px;
+  }
+
+  .kpi-value {
+    font-size: 1.35rem;
+  }
+
+  .content-grid {
+    grid-template-columns: 1.2fr 1.2fr 0.8fr;
+    gap: 8px;
+  }
+
+  .side-grid {
+    grid-template-rows: 0.9fr 1.2fr 0.9fr;
+    gap: 8px;
+  }
+
+  .chart-panel h2,
+  .panel h2 {
+    margin-bottom: 5px;
+  }
+
+  .total-panel svg,
+  .stacked-panel svg {
+    min-height: 0;
+  }
+
+  th,
+  td {
+    padding: 5px 4px;
+    font-size: 0.76rem;
+  }
+}
