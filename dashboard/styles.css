@@ -141,31 +141,68 @@ select {
 
 .toggle-wrap {
   display: grid;
-  gap: 5px;
+  gap: 6px;
 }
+
 
 .toggles {
   display: grid;
-  gap: 4px;
+  gap: 6px;
 }
 
 .toggles label {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 14px 10px minmax(0, 1fr);
   align-items: center;
-  gap: 5px;
+  gap: 8px;
+  min-height: 24px;
+  padding: 0;
   color: #d6dbec;
-  font-size: 0.72rem;
+  font-size: 0.73rem;
 }
 
 .toggle-swatch {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
   flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(227, 232, 250, 0.28);
 }
 
 .toggles input {
   margin: 0;
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  border: 1px solid #7f89b2;
+  border-radius: 3px;
+  background: #262b4a;
+  display: grid;
+  place-items: center;
+}
+
+.toggles input::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  transform: scale(0);
+  transition: transform 100ms ease;
+  background: #d7def8;
+  border-radius: 1px;
+}
+
+.toggles input:checked {
+  border-color: #a7b2e6;
+  background: #3e4a86;
+}
+
+.toggles input:checked::before {
+  transform: scale(1);
+}
+
+.toggles input:checked + .toggle-swatch + span {
+  color: #f3f6ff;
+  font-weight: 600;
 }
 
 .meta {
