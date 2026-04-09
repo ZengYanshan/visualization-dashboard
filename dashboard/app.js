@@ -1,9 +1,9 @@
 const SECTORS = [
-  { key: "energy", label: "Energy", color: "var(--energy)" },
-  { key: "ippu", label: "IPPU", color: "var(--ippu)" },
-  { key: "agriculture", label: "Agriculture", color: "var(--agriculture)" },
-  { key: "lulucf", label: "LULUCF", color: "var(--lulucf)" },
-  { key: "waste", label: "Waste", color: "var(--waste)" },
+  { key: "energy", label: "Energy", color: "var(--accent-a)" },
+  { key: "ippu", label: "IPPU", color: "var(--accent-b)" },
+  { key: "agriculture", label: "Agriculture", color: "#6d74a7" },
+  { key: "lulucf", label: "LULUCF", color: "var(--accent-c)" },
+  { key: "waste", label: "Waste", color: "#ea4a94" },
 ];
 
 const fmtValue = (value) => {
@@ -24,6 +24,7 @@ const fmtSigned = (value) => {
 const byId = (id) => document.getElementById(id);
 
 function buildYearSelect(select, years) {
+  select.innerHTML = "";
   for (const year of years) {
     const opt = document.createElement("option");
     opt.value = String(year);
@@ -34,19 +35,28 @@ function buildYearSelect(select, years) {
 
 function updateMeta(data) {
   const meta = byId("data-meta");
-  meta.textContent = `Source: ${data.source.files} files, years ${data.source.year_range[0]}-${data.source.year_range[1]}, generated ${new Date(data.generated_at).toLocaleString()}`;
+  meta.textContent = `Source: ${data.source.files} files | Years ${data.source.year_range[0]}-${data.source.year_range[1]} | Generated ${new Date(data.generated_at).toLocaleString()}`;
 }
 
 function buildSectorToggles(container) {
+  container.innerHTML = "";
   for (const sector of SECTORS) {
     const label = document.createElement("label");
     const input = document.createElement("input");
+    const swatch = document.createElement("span");
+    const text = document.createElement("span");
+
     input.type = "checkbox";
     input.name = "sector";
     input.value = sector.key;
     input.checked = true;
-    label.append(input);
-    label.append(sector.label);
+
+    swatch.className = "toggle-swatch";
+    swatch.style.background = resolveColor(sector.color);
+
+    text.textContent = sector.label;
+
+    label.append(input, swatch, text);
     container.append(label);
   }
 }
@@ -60,6 +70,7 @@ function filterRecords(records, startYear, endYear) {
 }
 
 function resolveColor(cssVar) {
+  if (!cssVar.startsWith("var(")) return cssVar;
   return getComputedStyle(document.documentElement).getPropertyValue(cssVar.replace("var(", "").replace(")", "")).trim();
 }
 
@@ -103,7 +114,7 @@ function clearSvg(svg) {
 
 function drawAxis(svg, width, height, margin, yMin, yMax) {
   const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  const stroke = "#9eb0ba";
+  const stroke = "#8b94a9";
 
   const xLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
   xLine.setAttribute("x1", String(margin.left));
@@ -130,7 +141,7 @@ function drawAxis(svg, width, height, margin, yMin, yMax) {
     grid.setAttribute("y1", String(y));
     grid.setAttribute("x2", String(width - margin.right));
     grid.setAttribute("y2", String(y));
-    grid.setAttribute("stroke", "#e3eaee");
+    grid.setAttribute("stroke", "#d9deea");
     svg.append(grid);
 
     const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -138,7 +149,7 @@ function drawAxis(svg, width, height, margin, yMin, yMax) {
     label.setAttribute("y", String(y + 4));
     label.setAttribute("font-size", "11");
     label.setAttribute("text-anchor", "end");
-    label.setAttribute("fill", "#4f646e");
+    label.setAttribute("fill", "#6c7386");
     label.textContent = value.toFixed(0);
     svg.append(label);
   }
@@ -173,7 +184,7 @@ function drawTotalLineChart(svg, records) {
     .join(" ");
   path.setAttribute("d", d);
   path.setAttribute("fill", "none");
-  path.setAttribute("stroke", resolveColor("var(--accent)"));
+  path.setAttribute("stroke", resolveColor("var(--accent-b)"));
   path.setAttribute("stroke-width", "2.5");
   svg.append(path);
 
@@ -184,7 +195,7 @@ function drawTotalLineChart(svg, records) {
     label.setAttribute("y", String(height - 10));
     label.setAttribute("font-size", "11");
     label.setAttribute("text-anchor", "middle");
-    label.setAttribute("fill", "#4f646e");
+    label.setAttribute("fill", "#6c7386");
     label.textContent = String(p.x);
     svg.append(label);
   }
@@ -235,7 +246,7 @@ function drawStackedChart(svg, records, sectors) {
     label.setAttribute("y", String(height - 10));
     label.setAttribute("font-size", "11");
     label.setAttribute("text-anchor", "middle");
-    label.setAttribute("fill", "#4f646e");
+    label.setAttribute("fill", "#6c7386");
     label.textContent = String(row.year);
     svg.append(label);
   }
@@ -243,7 +254,13 @@ function drawStackedChart(svg, records, sectors) {
 
 function updateShareBars(container, latestRow, sectors) {
   container.innerHTML = "";
-  if (!latestRow || !latestRow.total_ghg) return;
+  if (!latestRow || !latestRow.total_ghg || !sectors.length) {
+    const empty = document.createElement("p");
+    empty.className = "kpi-note";
+    empty.textContent = "No sector data for current selection.";
+    container.append(empty);
+    return;
+  }
 
   const total = latestRow.total_ghg;
   for (const key of sectors) {
@@ -271,7 +288,13 @@ function updateShareBars(container, latestRow, sectors) {
 
 function updateMoversTable(body, records, sectors) {
   body.innerHTML = "";
-  if (records.length < 2) return;
+  if (records.length < 2 || !sectors.length) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>No data</td><td>N/A</td><td>N/A</td>";
+    body.append(tr);
+    return;
+  }
+
   const start = records[0];
   const end = records[records.length - 1];
 
@@ -294,6 +317,50 @@ function updateMoversTable(body, records, sectors) {
       <td>${fmtPct(row.deltaPct)}</td>
     `;
     body.append(tr);
+  }
+}
+
+function initSidebarInteractions() {
+  const rail = byId("left-rail");
+  const toggle = byId("rail-toggle");
+
+  const closeRail = () => {
+    rail.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  const openRail = () => {
+    rail.classList.add("open");
+    toggle.setAttribute("aria-expanded", "true");
+  };
+
+  toggle.addEventListener("click", () => {
+    if (rail.classList.contains("open")) {
+      closeRail();
+    } else {
+      openRail();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (window.innerWidth > 1200) return;
+    if (!rail.classList.contains("open")) return;
+    if (rail.contains(event.target) || toggle.contains(event.target)) return;
+    closeRail();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1200) {
+      closeRail();
+    }
+  });
+
+  for (const link of document.querySelectorAll(".rail-link")) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.querySelector(".rail-link.is-active")?.classList.remove("is-active");
+      link.classList.add("is-active");
+    });
   }
 }
 
@@ -335,6 +402,8 @@ function render(data) {
 }
 
 async function init() {
+  initSidebarInteractions();
+
   try {
     const res = await fetch("./data/insights.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -346,4 +415,3 @@ async function init() {
 }
 
 init();
-
