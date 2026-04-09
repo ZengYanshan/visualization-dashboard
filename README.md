@@ -25,4 +25,4 @@ Open `http://localhost:8000/dashboard/`.
 - Sector composition stacked chart
 - Latest-year sector share bars
 - Sector movers table for selected year range
-- Notation diagnostics (`NO`, `NE`, `IE`, `NA`) and parser warnings
+

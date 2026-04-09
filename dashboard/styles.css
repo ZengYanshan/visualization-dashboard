@@ -177,7 +177,7 @@ select {
 
 .side-grid {
   display: grid;
-  grid-template-rows: 0.95fr 1.15fr 0.9fr;
+  grid-template-rows: 1fr 1fr;
   gap: 10px;
   min-height: 0;
 }
@@ -270,29 +270,6 @@ td {
 th {
   color: var(--muted);
   font-weight: 600;
-}
-
-.diagnostics {
-  overflow: auto;
-}
-
-.diagnostics ul {
-  margin: 8px 0 0;
-  padding-left: 16px;
-  font-size: 0.75rem;
-}
-
-.notations {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  font-size: 0.78rem;
-}
-
-.notations span {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2px 8px;
 }
 
 @media (max-width: 1180px) {
@@ -394,7 +371,7 @@ th {
   }
 
   .side-grid {
-    grid-template-rows: 0.9fr 1.2fr 0.9fr;
+    grid-template-rows: 1fr 1fr;
     gap: 8px;
   }
 
@@ -414,3 +391,4 @@ th {
     font-size: 0.76rem;
   }
 }
+

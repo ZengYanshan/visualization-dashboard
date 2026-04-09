@@ -297,35 +297,8 @@ function updateMoversTable(body, records, sectors) {
   }
 }
 
-function updateDiagnostics(data) {
-  const notations = byId("notation-summary");
-  const warningsList = byId("warnings-list");
-  notations.innerHTML = "";
-  warningsList.innerHTML = "";
-
-  Object.entries(data.metadata.notations).forEach(([key, value]) => {
-    const chip = document.createElement("span");
-    chip.textContent = `${key}: ${value}`;
-    notations.append(chip);
-  });
-
-  if (!data.metadata.warnings.length) {
-    const li = document.createElement("li");
-    li.textContent = "No parser warnings.";
-    warningsList.append(li);
-    return;
-  }
-
-  for (const warning of data.metadata.warnings) {
-    const li = document.createElement("li");
-    li.textContent = warning;
-    warningsList.append(li);
-  }
-}
-
 function render(data) {
   updateMeta(data);
-  updateDiagnostics(data);
 
   const years = data.years;
   const startSelect = byId("start-year");
@@ -373,3 +346,4 @@ async function init() {
 }
 
 init();
+
