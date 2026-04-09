@@ -265,8 +265,10 @@ function updateShareBars(container, latestRow, sectors) {
   const total = latestRow.total_ghg;
   for (const key of sectors) {
     const sector = SECTORS.find((s) => s.key === key);
+    if (!sector) continue;
     const value = latestRow[key];
     const pct = value === null || value === undefined ? null : (value / total) * 100;
+
     const row = document.createElement("div");
     row.className = "share-row";
 
@@ -280,12 +282,12 @@ function updateShareBars(container, latestRow, sectors) {
     fill.className = "share-fill";
     fill.style.width = `${Math.max(0, Math.min(100, pct ?? 0))}%`;
     fill.style.background = resolveColor(sector.color);
+
     track.append(fill);
     row.append(label, track);
     container.append(row);
   }
 }
-
 function updateMoversTable(body, records, sectors) {
   body.innerHTML = "";
   if (records.length < 2 || !sectors.length) {

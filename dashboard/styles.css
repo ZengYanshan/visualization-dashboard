@@ -5,10 +5,8 @@
   --ink: #252936;
   --muted: #6f7585;
   --rail: #1d2038;
-  --rail-2: #242845;
   --rail-text: #d6dae6;
   --rail-text-dim: #9fa6bc;
-  --active: #444b89;
   --accent-a: #9db4ea;
   --accent-b: #4a57da;
   --accent-c: #cb8ad5;
@@ -53,23 +51,30 @@ body {
   background: linear-gradient(180deg, var(--rail) 0%, #1b1e35 100%);
   color: var(--rail-text);
   border-right: 1px solid rgba(228, 233, 255, 0.14);
-  padding: 20px 0 14px;
+  padding: 14px 0 10px;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 12px;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
   overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.left-rail::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 
 .rail-brand {
-  padding: 8px 18px;
+  padding: 6px 16px;
   display: grid;
   justify-items: start;
-  gap: 14px;
+  gap: 8px;
 }
 
 .rail-mark {
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   border-radius: 14px;
   background:
     radial-gradient(circle at 28% 35%, rgba(195, 226, 255, 0.9) 0 6px, transparent 8px),
@@ -82,15 +87,15 @@ body {
 
 .rail-brand h1 {
   margin: 0;
-  line-height: 1.14;
-  font-size: 1.42rem;
+  line-height: 1.12;
+  font-size: 1.18rem;
   font-weight: 700;
-  max-width: 168px;
+  max-width: 180px;
 }
 
 .rail-subtitle {
-  margin: -6px 0 0;
-  font-size: 0.75rem;
+  margin: -2px 0 0;
+  font-size: 0.7rem;
   color: #aeb5ca;
   letter-spacing: 0.02em;
 }
@@ -101,85 +106,60 @@ body {
   color: #959fbd;
 }
 
-.rail-nav {
-  display: grid;
-  gap: 3px;
-}
-
-.rail-link {
-  color: var(--rail-text-dim);
-  text-decoration: none;
-  font-size: 0.94rem;
-  padding: 11px 18px;
-  border-left: 3px solid transparent;
-  transition: background-color 120ms ease;
-}
-
-.rail-link:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.rail-link.is-active {
-  color: var(--rail-text);
-  background: rgba(150, 159, 218, 0.23);
-  border-left-color: #9ca7e6;
-  font-weight: 600;
-}
-
 .rail-controls {
   padding: 8px 18px;
   display: grid;
   align-content: start;
-  gap: 12px;
+  gap: 8px;
 }
 
 .rail-controls h2 {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   color: #f0f2fa;
 }
 
 .control-row {
   display: grid;
-  gap: 5px;
+  gap: 3px;
 }
 
 .control-row label,
 .toggle-wrap span {
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   color: #aeb5ca;
 }
 
 select {
   border: 1px solid #4f577f;
   border-radius: 4px;
-  padding: 4px 6px;
+  padding: 3px 6px;
   background: #2a2e4f;
   color: #f2f3fa;
-  min-height: 30px;
+  min-height: 26px;
 }
 
 .toggle-wrap {
   display: grid;
-  gap: 7px;
+  gap: 5px;
 }
 
 .toggles {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
 .toggles label {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   color: #d6dbec;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
 }
 
 .toggle-swatch {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   flex: 0 0 auto;
 }
@@ -190,9 +170,9 @@ select {
 
 .meta {
   margin: 0;
-  padding: 8px 18px;
-  font-size: 0.69rem;
-  line-height: 1.35;
+  padding: 4px 16px 0;
+  font-size: 0.62rem;
+  line-height: 1.22;
   color: #96a0bc;
 }
 
@@ -287,6 +267,14 @@ svg {
   background: linear-gradient(180deg, #f7f8fc 0%, #f2f4f9 100%);
 }
 
+.share-panel {
+  padding: 14px 14px 12px;
+}
+
+.share-panel h2 {
+  margin-bottom: 8px;
+}
+
 .share-bars {
   min-height: 0;
   overflow: auto;
@@ -298,14 +286,16 @@ svg {
 
 .share-row {
   display: grid;
-  gap: 5px;
+  gap: 4px;
 }
 
 .share-label {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 0.82rem;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.2;
   color: #444a5c;
 }
 
@@ -314,7 +304,7 @@ svg {
 }
 
 .share-track {
-  height: 12px;
+  height: 10px;
   border: 1px solid #d4d9e5;
   background: #e9edf6;
   overflow: hidden;
@@ -450,6 +440,7 @@ th {
     display: table-row;
   }
 }
+
 @media (max-width: 620px) {
   .left-rail {
     width: 100vw;
@@ -487,3 +478,4 @@ th {
     font-size: 0.76rem;
   }
 }
+
