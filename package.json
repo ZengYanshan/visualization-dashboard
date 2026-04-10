@@ -1,0 +1,22 @@
+{
+  "name": "visualization-dashboard",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "preprocess": "node scripts/preprocess-data.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "echarts": "^6.0.0",
+    "vite": "^6.4.2",
+    "vue": "^3.5.32",
+    "xlsx": "^0.18.5"
+  }
+}
